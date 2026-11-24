@@ -37,7 +37,7 @@ export const CatalogueProductDetailPage: React.FC<CatalogueProductDetailPageProp
   const { addToCart, toggleWishlist, isWishlisted } = useCart();
   const { navigateToMattresses, navigateToProduct } = useNavigation();
 
-  // Gallery state (4-View Product Gallery — PDF MRP sheet removed)
+  // Gallery state (3-View Clean Product Gallery — Brochure diagram & PDF MRP sheet removed)
   const galleryItems = useMemo(
     () => [
       {
@@ -45,12 +45,6 @@ export const CatalogueProductDetailPage: React.FC<CatalogueProductDetailPageProp
         label: 'Studio Product View',
         caption: `${product.name} — Studio Profile & Construction Overview`,
         url: product.images.hero,
-      },
-      {
-        id: 'layers',
-        label: 'Official Layer Diagram',
-        caption: `${product.name} — Layer Callout & Cross-Section`,
-        url: product.images.layers,
       },
       {
         id: 'texture',
@@ -244,7 +238,7 @@ export const CatalogueProductDetailPage: React.FC<CatalogueProductDetailPageProp
             </div>
 
             {/* Thumbnail Strip */}
-            <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
               {galleryItems.map((item, idx) => {
                 const isSelected = idx === activeImageIdx;
                 return (
