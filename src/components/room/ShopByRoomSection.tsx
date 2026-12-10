@@ -261,8 +261,8 @@ export const ShopByRoomSection: React.FC = () => {
         {/* 2. MAIN 3-COLUMN SHOWCASE GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 xl:gap-5 items-stretch">
           {/* COLUMN 1 (Left): 4 Room Thumbnails */}
-          <ScrollReveal variant="slide-left" delay={80} className="lg:col-span-2">
-            <div className="h-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-2.5 flex-col justify-between">
+          <ScrollReveal variant="slide-left" delay={80} className="lg:col-span-2 h-full">
+            <div className="h-full grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 lg:grid-rows-4 gap-2.5 sm:gap-3">
               {roomsList.map((room) => {
                 const isSelected = room.id === activeRoomId;
                 return (
@@ -270,10 +270,10 @@ export const ShopByRoomSection: React.FC = () => {
                     key={room.id}
                     type="button"
                     onClick={() => setActiveRoomId(room.id)}
-                    className="group text-left focus:outline-none cursor-pointer active:scale-97 transition-transform duration-200"
+                    className="group text-left focus:outline-none cursor-pointer active:scale-97 transition-transform duration-200 flex flex-col h-full"
                   >
                     <div
-                      className={`relative h-[64px] sm:h-[68px] lg:h-[66px] xl:h-[70px] w-full rounded-[11px] overflow-hidden transition-all duration-300 ${
+                      className={`relative flex-1 min-h-[68px] sm:min-h-[72px] w-full rounded-[11px] overflow-hidden transition-all duration-300 ${
                         isSelected
                           ? 'ring-[2px] ring-[#E31E24] shadow-[0_8px_18px_rgba(227,30,36,0.26)] -translate-y-0.5'
                           : 'ring-1 ring-white/80 shadow-[0_3px_10px_rgba(10,37,88,0.08)] opacity-90 hover:opacity-100 hover:-translate-y-0.5 hover:ring-[#0A2558]/40'
@@ -290,7 +290,7 @@ export const ShopByRoomSection: React.FC = () => {
                       />
                     </div>
                     <div
-                      className={`mt-1 text-[11.5px] sm:text-[12px] font-bold leading-tight transition-colors ${
+                      className={`mt-1.5 text-[11.5px] sm:text-[12px] font-bold leading-tight shrink-0 transition-colors ${
                         isSelected
                           ? 'text-[#0A2558]'
                           : 'text-[#0A2558]/85 group-hover:text-[#E31E24]'
@@ -305,8 +305,8 @@ export const ShopByRoomSection: React.FC = () => {
           </ScrollReveal>
 
           {/* COLUMN 2 (Center): Large Featured Room Scene + Bottom Navy Pill Bar */}
-          <ScrollReveal variant="scale-up" delay={140} className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative w-full h-[240px] sm:h-[300px] lg:h-[340px] xl:h-[355px] rounded-[18px] overflow-hidden bg-[#0A2558] shadow-[0_16px_38px_rgba(10,37,88,0.16)] border-2 border-white group">
+          <ScrollReveal variant="scale-up" delay={140} className="lg:col-span-6 flex flex-col items-center h-full">
+            <div className="relative w-full flex-1 min-h-[260px] sm:min-h-[320px] lg:min-h-[370px] rounded-[18px] overflow-hidden bg-[#0A2558] shadow-[0_16px_38px_rgba(10,37,88,0.16)] border-2 border-white group">
               {roomsList.map((room) => (
                 <img
                   key={room.id}
@@ -354,7 +354,7 @@ export const ShopByRoomSection: React.FC = () => {
           </ScrollReveal>
 
           {/* COLUMN 3 (Right): Featured Bestseller Product Card (Left Image + Right Content on Mobile, Vertical on Tablet/Desktop) */}
-          <ScrollReveal variant="slide-right" delay={200} className="lg:col-span-4 w-full">
+          <ScrollReveal variant="slide-right" delay={200} className="lg:col-span-4 w-full h-full">
             <div className="bg-white/95 backdrop-blur-md rounded-[20px] p-3.5 sm:p-4.5 shadow-[0_14px_34px_rgba(10,37,88,0.09)] hover:shadow-[0_22px_48px_rgba(10,37,88,0.15)] hover:-translate-y-1 transition-all duration-300 border border-white flex flex-row sm:flex-col gap-3.5 sm:gap-0 justify-between h-full items-stretch">
               {/* Left on Mobile / Top on Tablet & Desktop: Product Visual Container */}
               <div
