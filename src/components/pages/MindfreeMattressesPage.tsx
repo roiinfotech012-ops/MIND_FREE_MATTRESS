@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { ShoppingCart, Ruler, SlidersHorizontal, ChevronRight } from 'lucide-react';
+import { ShoppingCart, Ruler, SlidersHorizontal, ChevronRight, Heart } from 'lucide-react';
 import {
   BED_PRICE_CATALOGUE_PRODUCTS,
   STANDARD_CATALOGUE_SIZES,
@@ -9,6 +9,7 @@ import {
   type CatalogueMattressProduct,
 } from '../../data/bedPriceCatalogueData';
 import { useNavigation } from '../../context/NavigationContext';
+import { useCart } from '../../context/CartContext';
 import { useHomePageContent } from '../../context/HomePageContentContext';
 import { ScrollReveal } from '../motion/ScrollReveal';
 import { fetchProductsFromPg, type PgProductRecord } from '../../services/postgresApi';
@@ -114,6 +115,7 @@ function normalizeSectionFilter(raw: string | null | undefined): MattressSection
 export const MindfreeMattressesPage: React.FC = () => {
   const { categoryFilter, navigateToProduct, navigateToMattresses } = useNavigation();
   const { mattressesData } = useHomePageContent();
+  const { toggleWishlist, isWishlisted } = useCart();
 
   const [activeSection, setActiveSection] = useState<MattressSectionFilterId>(() =>
     normalizeSectionFilter(categoryFilter)
@@ -479,6 +481,29 @@ export const MindfreeMattressesPage: React.FC = () => {
                         <span className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-[#0A2E73]/90 backdrop-blur-md border border-white/15 text-white text-[11px] font-semibold tracking-[0.02em] shadow-[0_4px_12px_rgba(10,46,115,0.25)]">
                           {product.warrantyMonths}M Warranty
                         </span>
+
+                        {/* Top-Right Wishlist Heart Button */}
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleWishlist(product.id);
+                          }}
+                          aria-label={
+                            isWishlisted(product.id) ? 'Remove from wishlist' : 'Add to wishlist'
+                          }
+                          className={`absolute top-3 right-3 z-20 w-9 h-9 rounded-full flex items-center justify-center border backdrop-blur-md transition-all duration-200 cursor-pointer shadow-xs ${
+                            isWishlisted(product.id)
+                              ? 'bg-rose-50 border-rose-200 text-[#E3262E] shadow-sm'
+                              : 'bg-white/90 hover:bg-white border-[#E2E8F0] text-[#0A2E73]'
+                          }`}
+                        >
+                          <Heart
+                            className={`w-4 h-4 ${
+                              isWishlisted(product.id) ? 'fill-[#E3262E] text-[#E3262E]' : ''
+                            }`}
+                          />
+                        </button>
                       </div>
 
                       {/* Card Body */}

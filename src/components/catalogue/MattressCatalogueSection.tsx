@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useCallback, useRef } from 'react';
-import { ShoppingCart, Ruler, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ShoppingCart, Ruler, ChevronLeft, ChevronRight, Heart } from 'lucide-react';
 import {
   BED_PRICE_CATALOGUE_PRODUCTS,
   CATALOGUE_CATEGORIES,
@@ -10,6 +10,7 @@ import {
   type CatalogueMattressProduct,
 } from '../../data/bedPriceCatalogueData';
 import { useNavigation } from '../../context/NavigationContext';
+import { useCart } from '../../context/CartContext';
 import { useHomePageContent } from '../../context/HomePageContentContext';
 import { MattressQuizBanner } from './MattressQuizBanner';
 import { ScrollReveal } from '../motion/ScrollReveal';
@@ -32,6 +33,7 @@ const CategoryProductRow: React.FC<CategoryProductRowProps> = ({
   getCardVariant,
   onSelectProduct,
 }) => {
+  const { toggleWishlist, isWishlisted } = useCart();
   const isSlider = products.length > 4;
   const [startIndex, setStartIndex] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
@@ -118,6 +120,27 @@ const CategoryProductRow: React.FC<CategoryProductRowProps> = ({
           <span className="absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-[#0A2E73]/90 backdrop-blur-md border border-white/15 text-white text-[9.5px] sm:text-[11px] font-semibold tracking-[0.02em] shadow-[0_4px_12px_rgba(10,46,115,0.25)]">
             {product.warrantyMonths}M Warranty
           </span>
+
+          {/* Top-Right Wishlist Heart Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleWishlist(product.id);
+            }}
+            aria-label={isWishlisted(product.id) ? 'Remove from wishlist' : 'Add to wishlist'}
+            className={`absolute top-2.5 right-2.5 sm:top-3 sm:right-3 z-20 w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center border backdrop-blur-md transition-all duration-200 cursor-pointer shadow-xs ${
+              isWishlisted(product.id)
+                ? 'bg-rose-50 border-rose-200 text-[#E3262E] shadow-sm'
+                : 'bg-white/90 hover:bg-white border-[#E2E8F0] text-[#0A2E73]'
+            }`}
+          >
+            <Heart
+              className={`w-4 h-4 ${
+                isWishlisted(product.id) ? 'fill-[#E3262E] text-[#E3262E]' : ''
+              }`}
+            />
+          </button>
         </div>
 
         {/* Right on Mobile / Bottom on Tablet & Desktop: Minimal Card Body */}
