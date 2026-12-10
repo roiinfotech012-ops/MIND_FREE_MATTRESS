@@ -458,12 +458,21 @@ export const MindfreeFooter: React.FC = () => {
 
         {/* 3. BOTTOM COPYRIGHT, PAYMENT BADGES & LEGAL BAR */}
         <div className="py-6 flex flex-col lg:flex-row items-center justify-between gap-4 text-[12px] text-[#94A3B8]">
-          <div>
-            © {new Date().getFullYear()}{' '}
-            <span className="text-white font-semibold">
-              {footerData.bottomBar.copyrightBrand}
-            </span>{' '}
-            {footerData.bottomBar.copyrightSuffix}
+          <div className="flex flex-wrap items-center justify-center lg:justify-start gap-x-2 gap-y-1 text-center lg:text-left">
+            <span>
+              © {new Date().getFullYear()}{' '}
+              <span className="text-white font-semibold">
+                {footerData.bottomBar.copyrightBrand}
+              </span>{' '}
+              {footerData.bottomBar.copyrightSuffix}
+            </span>
+            <span className="hidden sm:inline text-white/25">|</span>
+            <a
+              href="tel:9945379333"
+              className="text-white font-semibold hover:text-[#E3262E] transition-colors underline underline-offset-4 cursor-pointer"
+            >
+              DEVELOPED BY ROI INFOTECH
+            </a>
           </div>
 
           {/* Accepted Payment Methods */}
