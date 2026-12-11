@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { NAV_ITEMS, type NavItem } from '../../data/navigationData';
 import { useNavigation } from '../../context/NavigationContext';
@@ -18,7 +18,26 @@ export const NavLinks: React.FC<NavLinksProps> = ({
   onCloseMegaMenu,
 }) => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const dropdownTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const { pillowsData, whyMindfreeData } = useHomePageContent();
+
+  useEffect(() => {
+    return () => {
+      if (dropdownTimerRef.current) clearTimeout(dropdownTimerRef.current);
+    };
+  }, []);
+
+  const openDropdown = (id: string) => {
+    if (dropdownTimerRef.current) clearTimeout(dropdownTimerRef.current);
+    setActiveDropdown(id);
+  };
+
+  const scheduleCloseDropdown = () => {
+    if (dropdownTimerRef.current) clearTimeout(dropdownTimerRef.current);
+    dropdownTimerRef.current = setTimeout(() => {
+      setActiveDropdown(null);
+    }, 180);
+  };
   const {
     currentView,
     navigateToHome,
@@ -103,10 +122,10 @@ export const NavLinks: React.FC<NavLinksProps> = ({
             key={item.id}
             className="relative shrink-0"
             onMouseEnter={() => {
-              if (hasSubmenu) setActiveDropdown(item.id);
+              if (hasSubmenu) openDropdown(item.id);
             }}
             onMouseLeave={() => {
-              if (hasSubmenu) setActiveDropdown(null);
+              if (hasSubmenu) scheduleCloseDropdown();
             }}
           >
             <a
@@ -131,25 +150,31 @@ export const NavLinks: React.FC<NavLinksProps> = ({
               )}
             </a>
 
-            {/* Standard Dropdown Menu */}
+            {/* Standard Dropdown Menu (pt-2 hover bridge prevents mouse-leave gap) */}
             {hasSubmenu && activeDropdown === item.id && (
-              <div className="absolute left-0 top-full mt-1.5 w-56 bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_14px_35px_rgba(10,46,115,0.12)] p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                <div className="space-y-0.5">
-                  {(item.id === 'pillows' && pillowsData.dropdownLinks.length > 0
-                    ? pillowsData.dropdownLinks
-                    : item.id === 'why-mindfree' && whyMindfreeData.dropdownLinks.length > 0
-                      ? whyMindfreeData.dropdownLinks
-                      : item.children || []
-                  ).map((child, idx) => (
-                    <a
-                      key={idx}
-                      href={child.href}
-                      onClick={(e) => handleChildClick(e, child, item.id)}
-                      className="block px-3 py-2 rounded-xl text-xs font-medium text-[#0A2540] hover:text-[#0A2E73] hover:bg-[#EFF6FF] transition-colors cursor-pointer whitespace-normal"
-                    >
-                      {child.label}
-                    </a>
-                  ))}
+              <div
+                onMouseEnter={() => openDropdown(item.id)}
+                onMouseLeave={scheduleCloseDropdown}
+                className="absolute left-0 top-full pt-2 z-50"
+              >
+                <div className="w-56 bg-white rounded-2xl border border-[#E2E8F0] shadow-[0_14px_35px_rgba(10,46,115,0.12)] p-2 animate-in fade-in slide-in-from-top-1 duration-150">
+                  <div className="space-y-0.5">
+                    {(item.id === 'pillows' && pillowsData.dropdownLinks.length > 0
+                      ? pillowsData.dropdownLinks
+                      : item.id === 'why-mindfree' && whyMindfreeData.dropdownLinks.length > 0
+                        ? whyMindfreeData.dropdownLinks
+                        : item.children || []
+                    ).map((child, idx) => (
+                      <a
+                        key={idx}
+                        href={child.href}
+                        onClick={(e) => handleChildClick(e, child, item.id)}
+                        className="block px-3 py-2 rounded-xl text-xs font-medium text-[#0A2540] hover:text-[#0A2E73] hover:bg-[#EFF6FF] transition-colors cursor-pointer whitespace-normal"
+                      >
+                        {child.label}
+                      </a>
+                    ))}
+                  </div>
                 </div>
               </div>
             )}
