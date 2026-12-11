@@ -437,6 +437,8 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       'our-story': 'Our Story, Craftsmanship & Philosophy | MINDFREE',
       'store-locator': 'Atelier Showroom & Sanctuary Directory | MINDFREE',
       contact: 'Concierge & Client Support | MINDFREE',
+      'privacy-policy': 'Privacy Policy | MINDFREE Sleep Systems',
+      'terms-and-conditions': 'Terms & Conditions | MINDFREE Sleep Systems',
       search: state.searchQuery
         ? `Search: "${state.searchQuery}" | MINDFREE Catalogue`
         : 'Search Sleep Catalogue | MINDFREE',
