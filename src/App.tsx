@@ -18,6 +18,8 @@ import { MindfreeAccessoriesPage } from './components/pages/MindfreeAccessoriesP
 import { MindfreeStoryPage } from './components/pages/MindfreeStoryPage';
 import { MindfreeStoreLocatorPage } from './components/pages/MindfreeStoreLocatorPage';
 import { MindfreeContactPage } from './components/pages/MindfreeContactPage';
+import { MindfreePrivacyPolicyPage } from './components/pages/MindfreePrivacyPolicyPage';
+import { MindfreeTermsPage } from './components/pages/MindfreeTermsPage';
 import { MindfreeSearchPage } from './components/pages/MindfreeSearchPage';
 import { MindfreeWishlistPage } from './components/pages/MindfreeWishlistPage';
 import { MindfreeFinderPage } from './components/pages/MindfreeFinderPage';
@@ -87,6 +89,14 @@ function AppContent() {
       ) : currentView === 'contact' ? (
         <main className="flex-1 relative">
           <MindfreeContactPage />
+        </main>
+      ) : currentView === 'privacy-policy' ? (
+        <main className="flex-1 relative">
+          <MindfreePrivacyPolicyPage />
+        </main>
+      ) : currentView === 'terms-and-conditions' ? (
+        <main className="flex-1 relative">
+          <MindfreeTermsPage />
         </main>
       ) : currentView === 'search' ? (
         <main className="flex-1 relative">

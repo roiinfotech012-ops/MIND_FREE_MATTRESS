@@ -646,9 +646,9 @@ export const DEFAULT_FOOTER_CMS_DATA: FooterCMSData = {
     paymentLabel: '100% Secure Payments:',
     paymentMethods: ['UPI', 'VISA', 'Mastercard', 'RuPay', '0% EMI', 'NetBanking'],
     legalLinks: [
-      { label: 'Privacy Policy', action: 'contact' },
-      { label: 'Terms & Conditions', action: 'contact' },
-      { label: 'Shipping & Returns', action: 'contact' },
+      { label: 'Privacy Policy', action: 'privacy-policy' },
+      { label: 'Terms & Conditions', action: 'terms-and-conditions' },
+      { label: 'Shipping & Returns', action: 'terms-and-conditions' },
     ],
   },
 };

@@ -12,6 +12,8 @@ export type AppView =
   | 'our-story'
   | 'store-locator'
   | 'contact'
+  | 'privacy-policy'
+  | 'terms-and-conditions'
   | 'search'
   | 'wishlist'
   | 'cart'
@@ -40,6 +42,8 @@ interface NavigationContextType {
   navigateToOurStory: () => void;
   navigateToStoreLocator: () => void;
   navigateToContact: () => void;
+  navigateToPrivacyPolicy: () => void;
+  navigateToTerms: () => void;
   navigateToSearch: (query?: string) => void;
   navigateToWishlist: () => void;
   navigateToCart: () => void;
@@ -252,6 +256,39 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     if (pathname.startsWith('/contact') || viewParam === 'contact' || hash === '#contact') {
       return {
         view: 'contact',
+        slug: null,
+        category: null,
+        guideSlug: null,
+        searchQuery: null,
+        orderId: null,
+        tab: 'orders',
+      };
+    }
+
+    // 10B. Privacy Policy & Terms and Conditions
+    if (
+      pathname.startsWith('/privacy') ||
+      viewParam === 'privacy-policy' ||
+      hash === '#privacy-policy'
+    ) {
+      return {
+        view: 'privacy-policy',
+        slug: null,
+        category: null,
+        guideSlug: null,
+        searchQuery: null,
+        orderId: null,
+        tab: 'orders',
+      };
+    }
+
+    if (
+      pathname.startsWith('/terms') ||
+      viewParam === 'terms-and-conditions' ||
+      hash === '#terms-and-conditions'
+    ) {
+      return {
+        view: 'terms-and-conditions',
         slug: null,
         category: null,
         guideSlug: null,
@@ -712,6 +749,36 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     );
   };
 
+  const navigateToPrivacyPolicy = () => {
+    pushNavigation(
+      {
+        view: 'privacy-policy',
+        slug: null,
+        category: null,
+        guideSlug: null,
+        searchQuery: null,
+        orderId: null,
+        tab: 'orders',
+      },
+      '?view=privacy-policy'
+    );
+  };
+
+  const navigateToTerms = () => {
+    pushNavigation(
+      {
+        view: 'terms-and-conditions',
+        slug: null,
+        category: null,
+        guideSlug: null,
+        searchQuery: null,
+        orderId: null,
+        tab: 'orders',
+      },
+      '?view=terms-and-conditions'
+    );
+  };
+
   return (
     <NavigationContext.Provider
       value={{
@@ -732,6 +799,8 @@ export const NavigationProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         navigateToOurStory,
         navigateToStoreLocator,
         navigateToContact,
+        navigateToPrivacyPolicy,
+        navigateToTerms,
         navigateToSearch,
         navigateToWishlist,
         navigateToCart,

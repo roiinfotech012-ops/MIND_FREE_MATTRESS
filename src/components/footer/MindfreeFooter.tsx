@@ -112,6 +112,8 @@ export const MindfreeFooter: React.FC = () => {
     navigateToPillows,
     navigateToOurStory,
     navigateToContact,
+    navigateToPrivacyPolicy,
+    navigateToTerms,
     navigateToStoreLocator,
     navigateToMattressFinder,
     navigateToWishlist,
@@ -163,6 +165,10 @@ export const MindfreeFooter: React.FC = () => {
       navigateToOurStory();
     } else if (action === 'contact') {
       navigateToContact();
+    } else if (action === 'privacy-policy') {
+      navigateToPrivacyPolicy();
+    } else if (action === 'terms-and-conditions') {
+      navigateToTerms();
     } else if (action === 'store-locator') {
       navigateToStoreLocator();
     } else if (action === 'mattress-finder') {
@@ -492,18 +498,27 @@ export const MindfreeFooter: React.FC = () => {
 
           {/* Legal Links */}
           <div className="flex flex-wrap items-center justify-center gap-4 text-[12px]">
-            {footerData.bottomBar.legalLinks.map((lnk, idx) => (
-              <React.Fragment key={`${lnk.label}-${idx}`}>
-                {idx > 0 && <span className="w-1 h-1 rounded-full bg-white/25" />}
-                <a
-                  href={`#${lnk.action}`}
-                  onClick={(e) => handleFooterAction(e, lnk.action)}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  {lnk.label}
-                </a>
-              </React.Fragment>
-            ))}
+            {footerData.bottomBar.legalLinks.map((lnk, idx) => {
+              const lowerLabel = lnk.label.toLowerCase();
+              const resolvedAction =
+                lowerLabel.includes('privacy')
+                  ? 'privacy-policy'
+                  : lowerLabel.includes('terms') || lowerLabel.includes('shipping')
+                  ? 'terms-and-conditions'
+                  : lnk.action;
+              return (
+                <React.Fragment key={`${lnk.label}-${idx}`}>
+                  {idx > 0 && <span className="w-1 h-1 rounded-full bg-white/25" />}
+                  <a
+                    href={`#${resolvedAction}`}
+                    onClick={(e) => handleFooterAction(e, resolvedAction)}
+                    className="hover:text-white transition-colors cursor-pointer"
+                  >
+                    {lnk.label}
+                  </a>
+                </React.Fragment>
+              );
+            })}
           </div>
         </div>
       </div>
