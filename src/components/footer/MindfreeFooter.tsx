@@ -10,6 +10,8 @@ import {
   Moon,
   Sparkles,
   CheckCircle2,
+  Globe,
+  MessageCircle,
 } from 'lucide-react';
 import { useNavigation } from '../../context/NavigationContext';
 import { useHomePageContent } from '../../context/HomePageContentContext';
@@ -49,6 +51,12 @@ const LinkedinIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' 
     <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
     <rect width="4" height="12" x="2" y="9" />
     <circle cx="4" cy="4" r="2" />
+  </svg>
+);
+
+const XTwitterIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 4l16 16M20 4L4 20" />
   </svg>
 );
 
@@ -317,7 +325,7 @@ export const MindfreeFooter: React.FC = () => {
               <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#94A3B8] block mb-2.5">
                 {footerData.brand.socialHeading}
               </span>
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 {footerData.brand.socials.map((soc, idx) => {
                   const socialIconMap: Record<string, React.FC<{ className?: string }>> = {
                     instagram: InstagramIcon,
@@ -325,18 +333,31 @@ export const MindfreeFooter: React.FC = () => {
                     pinterest: PinterestIcon,
                     youtube: YoutubeIcon,
                     linkedin: LinkedinIcon,
+                    whatsapp: MessageCircle,
+                    twitter: XTwitterIcon,
+                    x: XTwitterIcon,
+                    website: Globe,
                   };
-                  const Icon =
-                    socialIconMap[soc.label.toLowerCase()] ||
-                    [InstagramIcon, FacebookIcon, PinterestIcon, YoutubeIcon, LinkedinIcon][
-                      idx % 5
-                    ];
+                  const key = soc.label.trim().toLowerCase();
+                  const matchedKey = Object.keys(socialIconMap).find((k) => key.includes(k));
+                  const Icon = matchedKey
+                    ? socialIconMap[matchedKey]
+                    : [InstagramIcon, FacebookIcon, PinterestIcon, YoutubeIcon, LinkedinIcon][
+                        idx % 5
+                      ];
+                  const rawHref = (soc.href || '').trim();
+                  const safeHref =
+                    rawHref &&
+                    !/^(https?:\/\/|mailto:|tel:|\/|#)/i.test(rawHref)
+                      ? `https://${rawHref}`
+                      : rawHref || '#';
                   return (
                     <a
                       key={`${soc.label}-${idx}`}
-                      href={soc.href}
+                      href={safeHref}
                       target="_blank"
                       rel="noopener noreferrer"
+                      title={soc.label}
                       aria-label={`Mindfree on ${soc.label}`}
                       className="w-12 h-12 sm:w-10 sm:h-10 min-w-[48px] min-h-[48px] sm:min-w-0 sm:min-h-0 rounded-xl bg-white/[0.06] border border-white/10 hover:bg-[#E3262E] hover:border-[#E3262E] active:scale-95 flex items-center justify-center text-white transition-all duration-200"
                     >

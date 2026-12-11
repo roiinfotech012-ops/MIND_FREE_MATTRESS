@@ -6488,15 +6488,15 @@ export const AdminOrderDashboard: React.FC = () => {
                             ...draftFooter.brand,
                             socials: [
                               ...draftFooter.brand.socials,
-                              { label: 'Instagram', href: 'https://instagram.com' },
+                              { label: 'Instagram', href: 'https://instagram.com/' },
                             ],
                           },
                         })
                       }
-                      className="px-3 py-1.5 rounded-xl bg-[#0A2E73] hover:bg-[#071F52] text-white font-bold inline-flex items-center gap-1 cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-[#0A2E73] hover:bg-[#071F52] text-white font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-xs"
                     >
                       <Plus className="w-3.5 h-3.5" />
-                      <span>Add Social</span>
+                      <span>Add Social Media Link</span>
                     </button>
                   </div>
 
@@ -6523,20 +6523,56 @@ export const AdminOrderDashboard: React.FC = () => {
                         key={sIdx}
                         className="p-3 rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] flex flex-col sm:flex-row items-center gap-2.5"
                       >
-                        <input
-                          type="text"
-                          value={soc.label}
+                        <select
+                          value={
+                            [
+                              'Instagram',
+                              'Facebook',
+                              'YouTube',
+                              'LinkedIn',
+                              'Pinterest',
+                              'WhatsApp',
+                              'X (Twitter)',
+                              'Website',
+                            ].includes(soc.label)
+                              ? soc.label
+                              : 'Custom'
+                          }
                           onChange={(e) => {
+                            const val = e.target.value;
+                            if (val === 'Custom') return;
+                            const defaultUrls: Record<string, string> = {
+                              Instagram: 'https://instagram.com/',
+                              Facebook: 'https://facebook.com/',
+                              YouTube: 'https://youtube.com/',
+                              LinkedIn: 'https://linkedin.com/',
+                              Pinterest: 'https://pinterest.com/',
+                              WhatsApp: 'https://wa.me/91',
+                              'X (Twitter)': 'https://x.com/',
+                              Website: 'https://',
+                            };
                             const next = [...draftFooter.brand.socials];
-                            next[sIdx] = { ...next[sIdx], label: e.target.value };
+                            next[sIdx] = {
+                              label: val,
+                              href: soc.href || defaultUrls[val] || 'https://',
+                            };
                             setDraftFooter({
                               ...draftFooter,
                               brand: { ...draftFooter.brand, socials: next },
                             });
                           }}
-                          placeholder="Platform (e.g. Instagram)"
-                          className="w-full sm:w-36 min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E2E8F0] bg-white font-bold text-[#071F52] outline-none"
-                        />
+                          className="w-full sm:w-36 min-h-[38px] px-2.5 py-1.5 rounded-xl border border-[#E2E8F0] bg-white font-bold text-[#071F52] outline-none cursor-pointer"
+                        >
+                          <option value="Instagram">Instagram</option>
+                          <option value="Facebook">Facebook</option>
+                          <option value="YouTube">YouTube</option>
+                          <option value="LinkedIn">LinkedIn</option>
+                          <option value="Pinterest">Pinterest</option>
+                          <option value="WhatsApp">WhatsApp</option>
+                          <option value="X (Twitter)">X (Twitter)</option>
+                          <option value="Website">Website</option>
+                          <option value="Custom">Custom</option>
+                        </select>
                         <input
                           type="text"
                           value={soc.href}
@@ -6548,28 +6584,27 @@ export const AdminOrderDashboard: React.FC = () => {
                               brand: { ...draftFooter.brand, socials: next },
                             });
                           }}
-                          placeholder="https://..."
+                          placeholder="https://instagram.com/yourpage"
                           className="flex-1 w-full min-h-[38px] px-3 py-1.5 rounded-xl border border-[#E2E8F0] bg-white font-mono outline-none"
                         />
-                        {draftFooter.brand.socials.length > 1 && (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setDraftFooter({
-                                ...draftFooter,
-                                brand: {
-                                  ...draftFooter.brand,
-                                  socials: draftFooter.brand.socials.filter(
-                                    (_, i) => i !== sIdx
-                                  ),
-                                },
-                              })
-                            }
-                            className="w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 cursor-pointer"
-                          >
-                            <Trash2 className="w-4 h-4" />
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDraftFooter({
+                              ...draftFooter,
+                              brand: {
+                                ...draftFooter.brand,
+                                socials: draftFooter.brand.socials.filter(
+                                  (_, i) => i !== sIdx
+                                ),
+                              },
+                            })
+                          }
+                          title="Remove Social Link"
+                          className="w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
                       </div>
                     ))}
                   </div>
