@@ -495,7 +495,9 @@ export const MindfreeFooter: React.FC = () => {
             </span>
             <span className="hidden sm:inline text-white/25">|</span>
             <a
-              href="tel:9945379333"
+              href="https://wa.me/919945379333"
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-white font-semibold hover:text-[#E3262E] transition-colors underline underline-offset-4 cursor-pointer"
             >
               DEVELOPED BY ROI INFOTECH
